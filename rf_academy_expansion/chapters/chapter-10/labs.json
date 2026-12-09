@@ -1,0 +1,108 @@
+[
+  {
+    "id": "ch10-array",
+    "modelId": "array",
+    "lesson": "10.1",
+    "title": "Linear array steering and taper",
+    "chart": "polar",
+    "controls": [
+      {
+        "key": "N",
+        "label": "Elements",
+        "unit": "1",
+        "min": 2.0,
+        "max": 16.0,
+        "step": 1.0,
+        "default": 8.0
+      },
+      {
+        "key": "d",
+        "label": "Spacing",
+        "unit": "λ",
+        "min": 0.25,
+        "max": 1.5,
+        "step": 0.05,
+        "default": 0.5
+      },
+      {
+        "key": "steer",
+        "label": "Angle from axis",
+        "unit": "deg",
+        "min": 0.0,
+        "max": 180.0,
+        "step": 5.0,
+        "default": 60.0
+      },
+      {
+        "key": "taper",
+        "label": "0 uniform, 1 Hamming",
+        "unit": "1",
+        "min": 0.0,
+        "max": 1.0,
+        "step": 1.0,
+        "default": 0.0
+      }
+    ],
+    "formula": "AF=N^{-1}\\sum_ne^{jn(kd\\cos\\theta+\\psi)}",
+    "benchmark": {
+      "metric": "progressivePhase_deg",
+      "expected": -90.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch10-planar",
+    "modelId": "planar",
+    "lesson": "10.3",
+    "title": "Planar array factor",
+    "chart": "heatmap",
+    "controls": [
+      {
+        "key": "M",
+        "label": "X elements",
+        "unit": "1",
+        "min": 2.0,
+        "max": 8.0,
+        "step": 1.0,
+        "default": 4.0
+      },
+      {
+        "key": "N",
+        "label": "Y elements",
+        "unit": "1",
+        "min": 2.0,
+        "max": 8.0,
+        "step": 1.0,
+        "default": 4.0
+      },
+      {
+        "key": "d",
+        "label": "Spacing",
+        "unit": "λ",
+        "min": 0.25,
+        "max": 1.0,
+        "step": 0.05,
+        "default": 0.5
+      },
+      {
+        "key": "u0",
+        "label": "Steering direction cosine",
+        "unit": "1",
+        "min": 0.0,
+        "max": 0.9,
+        "step": 0.05,
+        "default": 0.5
+      }
+    ],
+    "formula": "AF=(MN)^{-1}\\sum_{m,n}e^{jk[m d(u-u_0)+ndv]}",
+    "benchmark": {
+      "metric": "steerTheta_deg",
+      "expected": 30.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

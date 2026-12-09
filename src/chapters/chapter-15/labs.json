@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ch15-fixture",
+    "modelId": "fixture",
+    "lesson": "15.1",
+    "title": "Fixture loss and reference plane",
+    "chart": "complex",
+    "controls": [
+      {
+        "key": "R",
+        "label": "Load resistance",
+        "unit": "Ω",
+        "min": 0.0,
+        "max": 150.0,
+        "step": 1.0,
+        "default": 25.0
+      },
+      {
+        "key": "X",
+        "label": "Load reactance",
+        "unit": "Ω",
+        "min": -100.0,
+        "max": 100.0,
+        "step": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "loss",
+        "label": "One-way loss",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 5.0,
+        "step": 0.1,
+        "default": 1.0
+      },
+      {
+        "key": "phase",
+        "label": "One-way phase",
+        "unit": "deg",
+        "min": 0.0,
+        "max": 360.0,
+        "step": 5.0,
+        "default": 0.0
+      }
+    ],
+    "formula": "\\Gamma_m=\\Gamma_L e^{-2\\gamma l}",
+    "benchmark": {
+      "metric": "measuredS11_dB",
+      "expected": -11.5424,
+      "absoluteTolerance": 0.001
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch15-trp",
+    "modelId": "trp",
+    "lesson": "15.2",
+    "title": "Spherical power integration",
+    "chart": "polar",
+    "controls": [
+      {
+        "key": "peak",
+        "label": "Peak EIRP",
+        "unit": "dBm",
+        "min": 0.0,
+        "max": 30.0,
+        "step": 1.0,
+        "default": 20.0
+      },
+      {
+        "key": "n",
+        "label": "Pattern exponent",
+        "unit": "1",
+        "min": 0.0,
+        "max": 20.0,
+        "step": 1.0,
+        "default": 2.0
+      }
+    ],
+    "formula": "\\mathrm{TRP}=\\frac1{4\\pi}\\int\\mathrm{EIRP}\\,d\\Omega",
+    "benchmark": {
+      "metric": "TRP_mW",
+      "expected": 66.666667,
+      "absoluteTolerance": 0.001
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch15-repeat",
+    "modelId": "repeat",
+    "lesson": "15.3",
+    "title": "Measurement repeatability",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "mean",
+        "label": "Nominal efficiency",
+        "unit": "%",
+        "min": 30.0,
+        "max": 70.0,
+        "step": 1.0,
+        "default": 60.0
+      },
+      {
+        "key": "spread",
+        "label": "Sample spacing",
+        "unit": "pp",
+        "min": 0.0,
+        "max": 5.0,
+        "step": 0.5,
+        "default": 2.0
+      },
+      {
+        "key": "bias",
+        "label": "Systematic bias",
+        "unit": "pp",
+        "min": -5.0,
+        "max": 5.0,
+        "step": 0.5,
+        "default": 0.0
+      }
+    ],
+    "formula": "s=\\sqrt{\\sum_i(x_i-\\bar x)^2/(n-1)}",
+    "benchmark": {
+      "metric": "sampleStd",
+      "expected": 3.16228,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

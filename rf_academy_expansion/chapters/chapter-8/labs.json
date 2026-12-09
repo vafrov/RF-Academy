@@ -1,0 +1,99 @@
+[
+  {
+    "id": "ch8-lmatch",
+    "modelId": "lmatch",
+    "lesson": "8.1",
+    "title": "Ideal L-network",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "Rlow",
+        "label": "Low resistance",
+        "unit": "Ω",
+        "min": 5.0,
+        "max": 50.0,
+        "step": 1.0,
+        "default": 25.0
+      },
+      {
+        "key": "Rhigh",
+        "label": "High resistance",
+        "unit": "Ω",
+        "min": 50.0,
+        "max": 150.0,
+        "step": 1.0,
+        "default": 50.0
+      },
+      {
+        "key": "f",
+        "label": "Frequency",
+        "unit": "GHz",
+        "min": 0.5,
+        "max": 6.0,
+        "step": 0.1,
+        "default": 1.0
+      }
+    ],
+    "formula": "Q=\\sqrt{R_H/R_L-1}",
+    "benchmark": {
+      "metric": "L_nH",
+      "expected": 3.978874,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch8-tune",
+    "modelId": "tune",
+    "lesson": "8.3",
+    "title": "Series resonance tuning",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "R",
+        "label": "Resistance",
+        "unit": "Ω",
+        "min": 5.0,
+        "max": 100.0,
+        "step": 1.0,
+        "default": 50.0
+      },
+      {
+        "key": "L",
+        "label": "Inductance",
+        "unit": "nH",
+        "min": 1.0,
+        "max": 10.0,
+        "step": 0.1,
+        "default": 5.0
+      },
+      {
+        "key": "C",
+        "label": "Capacitance",
+        "unit": "pF",
+        "min": 0.5,
+        "max": 5.0,
+        "step": 0.1,
+        "default": 1.0
+      },
+      {
+        "key": "f",
+        "label": "Frequency",
+        "unit": "GHz",
+        "min": 0.3,
+        "max": 6.0,
+        "step": 0.05,
+        "default": 2.25
+      }
+    ],
+    "formula": "f_0=1/(2\\pi\\sqrt{LC})",
+    "benchmark": {
+      "metric": "resonance_GHz",
+      "expected": 2.25079,
+      "absoluteTolerance": 0.0001
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

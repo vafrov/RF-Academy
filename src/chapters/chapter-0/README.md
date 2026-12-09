@@ -1,0 +1,4 @@
+# Chapter 0 — Mathematical Foundations for RF Engineers
+Version 1.0 content export. This is a reconstructed, portable Markdown edition of the instructional draft, not a verbatim chat export or executable application. Its lesson and assessment equations render through KaTeX, and all 13 analytical labs are implemented in the application. No university PDFs are redistributed. SI units; right-handed coordinates; exp(jωt); peak EM phasors and explicitly labeled RMS circuit phasors. Estimated study time 8–10 hours, provisional. Independent subject-matter review remains pending.
+
+Read lessons.md, then assessment.md. labs.json describes interactive models and their assumptions. Statistics and noise remain available as supplementary content and do not count toward required Chapter Zero progress. references.md lists the reference plan. The first two vector lessons are reconstructed from the approved outline.

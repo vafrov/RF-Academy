@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ch9-isolation",
+    "modelId": "isolation",
+    "lesson": "9.1",
+    "title": "Coupled power",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "s21",
+        "label": "S21",
+        "unit": "dB",
+        "min": -40.0,
+        "max": 0.0,
+        "step": 1.0,
+        "default": -15.0
+      },
+      {
+        "key": "p",
+        "label": "Incident power",
+        "unit": "mW",
+        "min": 1.0,
+        "max": 200.0,
+        "step": 1.0,
+        "default": 100.0
+      }
+    ],
+    "formula": "P_2=P_1|S_{21}|^2",
+    "benchmark": {
+      "metric": "coupled_mW",
+      "expected": 3.16228,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch9-active",
+    "modelId": "active",
+    "lesson": "9.2",
+    "title": "Active reflection and TARC",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "diag",
+        "label": "Diagonal S magnitude",
+        "unit": "1",
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.05,
+        "default": 0.2
+      },
+      {
+        "key": "cross",
+        "label": "Cross S magnitude",
+        "unit": "1",
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.05,
+        "default": 0.3
+      },
+      {
+        "key": "phase",
+        "label": "Relative phase",
+        "unit": "deg",
+        "min": 0.0,
+        "max": 360.0,
+        "step": 5.0,
+        "default": 0.0
+      }
+    ],
+    "formula": "\\mathrm{TARC}=\\|\\mathbf S\\mathbf a\\|/\\|\\mathbf a\\|",
+    "benchmark": {
+      "metric": "TARC",
+      "expected": 0.5,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch9-ecc",
+    "modelId": "ecc",
+    "lesson": "9.3",
+    "title": "Pattern overlap",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "angle",
+        "label": "Pattern-space angle",
+        "unit": "deg",
+        "min": 0.0,
+        "max": 90.0,
+        "step": 1.0,
+        "default": 60.0
+      }
+    ],
+    "formula": "\\rho_e=\\cos^2\\vartheta",
+    "benchmark": {
+      "metric": "ECC",
+      "expected": 0.25,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

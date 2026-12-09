@@ -1,0 +1,143 @@
+[
+  {
+    "id": "ch13-eirp",
+    "modelId": "eirp",
+    "lesson": "13.1",
+    "title": "TX directional link power",
+    "chart": "bar",
+    "controls": [
+      {
+        "key": "pt",
+        "label": "TX conducted power",
+        "unit": "dBm",
+        "min": 0.0,
+        "max": 30.0,
+        "step": 1.0,
+        "default": 23.0
+      },
+      {
+        "key": "loss",
+        "label": "Feed loss",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 5.0,
+        "step": 0.5,
+        "default": 1.0
+      },
+      {
+        "key": "g",
+        "label": "Realized gain",
+        "unit": "dBi",
+        "min": -10.0,
+        "max": 10.0,
+        "step": 1.0,
+        "default": -2.0
+      }
+    ],
+    "formula": "EIRP=P_{TX}-L+G_{realized}",
+    "benchmark": {
+      "metric": "EIRP_dBm",
+      "expected": 20.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch13-nf",
+    "modelId": "nf",
+    "lesson": "13.2",
+    "title": "Cascaded noise figure",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "gain",
+        "label": "LNA gain",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 35.0,
+        "step": 1.0,
+        "default": 10.0
+      },
+      {
+        "key": "nf1",
+        "label": "LNA NF",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 10.0,
+        "step": 0.01,
+        "default": 3.01
+      },
+      {
+        "key": "nf2",
+        "label": "Second-stage NF",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 15.0,
+        "step": 0.01,
+        "default": 6.02
+      },
+      {
+        "key": "preloss",
+        "label": "Pre-LNA loss",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 5.0,
+        "step": 0.5,
+        "default": 0.0
+      }
+    ],
+    "formula": "F=F_1+(F_2-1)/G_1",
+    "benchmark": {
+      "metric": "cascadeNF_dB",
+      "expected": 3.6173,
+      "absoluteTolerance": 0.01
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch13-sensitivity",
+    "modelId": "sensitivity",
+    "lesson": "13.3",
+    "title": "Thermal-limited sensitivity",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "B",
+        "label": "Noise bandwidth",
+        "unit": "MHz",
+        "min": 1.0,
+        "max": 100.0,
+        "step": 1.0,
+        "default": 20.0
+      },
+      {
+        "key": "NF",
+        "label": "Noise figure",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 10.0,
+        "step": 0.5,
+        "default": 3.0
+      },
+      {
+        "key": "SNR",
+        "label": "Required SNR",
+        "unit": "dB",
+        "min": -5.0,
+        "max": 25.0,
+        "step": 1.0,
+        "default": 10.0
+      }
+    ],
+    "formula": "P_{sens}=10\\log_{10}(kT_0B/10^{-3})+NF+SNR",
+    "benchmark": {
+      "metric": "sensitivity_dBm",
+      "expected": -87.9649,
+      "absoluteTolerance": 0.01
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

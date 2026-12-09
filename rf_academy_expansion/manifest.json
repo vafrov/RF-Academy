@@ -1,0 +1,381 @@
+{
+  "status": "review-draft",
+  "chapters": [
+    {
+      "id": "1",
+      "title": "Maxwell\u2019s Equations",
+      "path": "chapters/chapter-1",
+      "lessons": [
+        {
+          "id": "1.1",
+          "title": "Electric flux and Gauss\u2019s law"
+        },
+        {
+          "id": "1.2",
+          "title": "Magnetic flux and Faraday induction"
+        },
+        {
+          "id": "1.3",
+          "title": "Amp\u00e8re\u2013Maxwell law and continuity"
+        },
+        {
+          "id": "1.4",
+          "title": "Wave equation and electromagnetic energy"
+        },
+        {
+          "id": "1.5",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Electromagnetic Waves, Materials and Polarization",
+      "path": "chapters/chapter-2",
+      "lessons": [
+        {
+          "id": "2.1",
+          "title": "Plane waves and phase velocity"
+        },
+        {
+          "id": "2.2",
+          "title": "Loss and skin depth"
+        },
+        {
+          "id": "2.3",
+          "title": "Boundary conditions and reflection"
+        },
+        {
+          "id": "2.4",
+          "title": "Polarization ellipse and mismatch"
+        },
+        {
+          "id": "2.5",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Radiation Mechanisms and Field Regions",
+      "path": "chapters/chapter-3",
+      "lessons": [
+        {
+          "id": "3.1",
+          "title": "How time-varying current radiates"
+        },
+        {
+          "id": "3.2",
+          "title": "Hertzian dipole and radiated power"
+        },
+        {
+          "id": "3.3",
+          "title": "Reactive near field, Fresnel and far field"
+        },
+        {
+          "id": "3.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Antenna Parameters and Power Accounting",
+      "path": "chapters/chapter-4",
+      "lessons": [
+        {
+          "id": "4.1",
+          "title": "Patterns, solid angle and directivity"
+        },
+        {
+          "id": "4.2",
+          "title": "Gain, efficiency and realized gain"
+        },
+        {
+          "id": "4.3",
+          "title": "Bandwidth, Q, aperture and reciprocity"
+        },
+        {
+          "id": "4.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Wire Antennas: Dipoles, Monopoles and Loops",
+      "path": "chapters/chapter-5",
+      "lessons": [
+        {
+          "id": "5.1",
+          "title": "Half-wave dipole"
+        },
+        {
+          "id": "5.2",
+          "title": "Quarter-wave monopole and image theory"
+        },
+        {
+          "id": "5.3",
+          "title": "Electrically small loop"
+        },
+        {
+          "id": "5.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Patch, PIFA, Slot and Aperture Antennas",
+      "path": "chapters/chapter-6",
+      "lessons": [
+        {
+          "id": "6.1",
+          "title": "Rectangular microstrip patch"
+        },
+        {
+          "id": "6.2",
+          "title": "PIFA and chassis modes"
+        },
+        {
+          "id": "6.3",
+          "title": "Slots, horns and reflector apertures"
+        },
+        {
+          "id": "6.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Transmission Lines and S-Parameters",
+      "path": "chapters/chapter-7",
+      "lessons": [
+        {
+          "id": "7.1",
+          "title": "Distributed lines and characteristic impedance"
+        },
+        {
+          "id": "7.2",
+          "title": "Reflection coefficient, VSWR and Smith chart"
+        },
+        {
+          "id": "7.3",
+          "title": "Input impedance and two-port scattering"
+        },
+        {
+          "id": "7.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Impedance Matching and Antenna Tuning",
+      "path": "chapters/chapter-8",
+      "lessons": [
+        {
+          "id": "8.1",
+          "title": "L-network synthesis"
+        },
+        {
+          "id": "8.2",
+          "title": "Quarter-wave transformers and stubs"
+        },
+        {
+          "id": "8.3",
+          "title": "Tuning, loss and bandwidth trade-offs"
+        },
+        {
+          "id": "8.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Coupling, Isolation, Chassis and Multiport Antennas",
+      "path": "chapters/chapter-9",
+      "lessons": [
+        {
+          "id": "9.1",
+          "title": "Mutual impedance and coupled power"
+        },
+        {
+          "id": "9.2",
+          "title": "Active reflection and simultaneous excitation"
+        },
+        {
+          "id": "9.3",
+          "title": "Chassis modes and envelope correlation"
+        },
+        {
+          "id": "9.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Arrays, Beamforming and Directional Antennas",
+      "path": "chapters/chapter-10",
+      "lessons": [
+        {
+          "id": "10.1",
+          "title": "Uniform linear array and steering"
+        },
+        {
+          "id": "10.2",
+          "title": "Grating lobes and taper"
+        },
+        {
+          "id": "10.3",
+          "title": "Planar arrays, traveling-wave and parasitic antennas"
+        },
+        {
+          "id": "10.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Propagation, Link Budgets and Channel Effects",
+      "path": "chapters/chapter-11",
+      "lessons": [
+        {
+          "id": "11.1",
+          "title": "Friis and link budgets"
+        },
+        {
+          "id": "11.2",
+          "title": "Two-ray interference and Fresnel clearance"
+        },
+        {
+          "id": "11.3",
+          "title": "Path-loss models, fading and availability"
+        },
+        {
+          "id": "11.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "RF Components, Modulation and Nonlinearity",
+      "path": "chapters/chapter-12",
+      "lessons": [
+        {
+          "id": "12.1",
+          "title": "Filters, switches, duplexers and amplifiers"
+        },
+        {
+          "id": "12.2",
+          "title": "Mixers, I/Q and modulation"
+        },
+        {
+          "id": "12.3",
+          "title": "Compression, IP3 and stability"
+        },
+        {
+          "id": "12.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Receiver and Transmitter Systems, Noise and Sensitivity",
+      "path": "chapters/chapter-13",
+      "lessons": [
+        {
+          "id": "13.1",
+          "title": "Receiver and transmitter architectures"
+        },
+        {
+          "id": "13.2",
+          "title": "Thermal noise and cascaded noise figure"
+        },
+        {
+          "id": "13.3",
+          "title": "Sensitivity and dynamic range"
+        },
+        {
+          "id": "13.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Full-Wave Simulation and Model Correlation",
+      "path": "chapters/chapter-14",
+      "lessons": [
+        {
+          "id": "14.1",
+          "title": "Geometry, materials, ports and boundaries"
+        },
+        {
+          "id": "14.2",
+          "title": "Mesh convergence and power balance"
+        },
+        {
+          "id": "14.3",
+          "title": "Parametric sweeps, sensitivity and optimization"
+        },
+        {
+          "id": "14.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "title": "VNA, OTA and Antenna Measurement Engineering",
+      "path": "chapters/chapter-15",
+      "lessons": [
+        {
+          "id": "15.1",
+          "title": "VNA calibration and de-embedding"
+        },
+        {
+          "id": "15.2",
+          "title": "Radiation patterns, gain, TRP and TIS"
+        },
+        {
+          "id": "15.3",
+          "title": "Repeatability, uncertainty and correlation"
+        },
+        {
+          "id": "15.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Product RF Design Integration and Capstone",
+      "path": "chapters/chapter-16",
+      "lessons": [
+        {
+          "id": "16.1",
+          "title": "Requirements and antenna architecture"
+        },
+        {
+          "id": "16.2",
+          "title": "Multi-objective tuning and trade studies"
+        },
+        {
+          "id": "16.3",
+          "title": "Debugging and evidence-based design decisions"
+        },
+        {
+          "id": "16.4",
+          "title": "Chapter assessment and design exercise"
+        }
+      ]
+    }
+  ]
+}

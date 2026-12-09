@@ -1,0 +1,108 @@
+[
+  {
+    "id": "ch16-trade",
+    "modelId": "trade",
+    "lesson": "16.2",
+    "title": "Constrained power trade study",
+    "chart": "bar",
+    "controls": [
+      {
+        "key": "p1",
+        "label": "Baseline port 1",
+        "unit": "dBm",
+        "min": 0.0,
+        "max": 30.0,
+        "step": 1.0,
+        "default": 20.0
+      },
+      {
+        "key": "p2",
+        "label": "Baseline port 2",
+        "unit": "dBm",
+        "min": 0.0,
+        "max": 30.0,
+        "step": 1.0,
+        "default": 17.0
+      },
+      {
+        "key": "d1",
+        "label": "Port 1 degradation",
+        "unit": "dB",
+        "min": -3.0,
+        "max": 8.0,
+        "step": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "d2",
+        "label": "Port 2 degradation",
+        "unit": "dB",
+        "min": -3.0,
+        "max": 8.0,
+        "step": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "limit",
+        "label": "Max degradation",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 8.0,
+        "step": 0.5,
+        "default": 3.0
+      }
+    ],
+    "formula": "P_{sum,mW}=\\sum_i10^{P_i/10}",
+    "benchmark": {
+      "metric": "total_dBm",
+      "expected": 21.764,
+      "absoluteTolerance": 0.01
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch16-debug",
+    "modelId": "debug",
+    "lesson": "16.3",
+    "title": "Gain delta decomposition",
+    "chart": "bar",
+    "controls": [
+      {
+        "key": "match",
+        "label": "Mismatch delta",
+        "unit": "dB",
+        "min": -6.0,
+        "max": 6.0,
+        "step": 0.5,
+        "default": -1.0
+      },
+      {
+        "key": "radloss",
+        "label": "Radiation efficiency delta",
+        "unit": "dB",
+        "min": -6.0,
+        "max": 6.0,
+        "step": 0.5,
+        "default": -2.0
+      },
+      {
+        "key": "pattern",
+        "label": "Directivity delta",
+        "unit": "dB",
+        "min": -6.0,
+        "max": 6.0,
+        "step": 0.5,
+        "default": 0.0
+      }
+    ],
+    "formula": "\\Delta G=\\Delta D+\\Delta\\eta_r+\\Delta\\eta_m",
+    "benchmark": {
+      "metric": "realizedGainDelta_dB",
+      "expected": -3.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

@@ -1,0 +1,161 @@
+[
+  {
+    "id": "ch11-friis",
+    "modelId": "friis",
+    "lesson": "11.1",
+    "title": "Free-space link budget",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "f",
+        "label": "Frequency",
+        "unit": "GHz",
+        "min": 0.5,
+        "max": 10.0,
+        "step": 0.1,
+        "default": 2.4
+      },
+      {
+        "key": "d",
+        "label": "Range",
+        "unit": "m",
+        "min": 1.0,
+        "max": 1000.0,
+        "step": 1.0,
+        "default": 100.0
+      },
+      {
+        "key": "pt",
+        "label": "TX power",
+        "unit": "dBm",
+        "min": 0.0,
+        "max": 30.0,
+        "step": 1.0,
+        "default": 20.0
+      },
+      {
+        "key": "gt",
+        "label": "TX gain",
+        "unit": "dBi",
+        "min": -5.0,
+        "max": 15.0,
+        "step": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "gr",
+        "label": "RX gain",
+        "unit": "dBi",
+        "min": -5.0,
+        "max": 15.0,
+        "step": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "loss",
+        "label": "Additional loss",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 20.0,
+        "step": 1.0,
+        "default": 0.0
+      }
+    ],
+    "formula": "L_{FS}=20\\log_{10}(4\\pi r/\\lambda)",
+    "benchmark": {
+      "metric": "FSPL_dB",
+      "expected": 80.052,
+      "absoluteTolerance": 0.01
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch11-twoRay",
+    "modelId": "twoRay",
+    "lesson": "11.2",
+    "title": "Two-path interference",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "a",
+        "label": "Reflected amplitude ratio",
+        "unit": "1",
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "default": 0.5
+      },
+      {
+        "key": "phase",
+        "label": "Relative phase",
+        "unit": "deg",
+        "min": 0.0,
+        "max": 360.0,
+        "step": 5.0,
+        "default": 180.0
+      }
+    ],
+    "formula": "P_{rel}=1+a^2+2a\\cos\\phi",
+    "benchmark": {
+      "metric": "relativePower",
+      "expected": 0.25,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch11-pathloss",
+    "modelId": "pathloss",
+    "lesson": "11.3",
+    "title": "Log-distance path loss",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "n",
+        "label": "Path loss exponent",
+        "unit": "1",
+        "min": 1.0,
+        "max": 5.0,
+        "step": 0.1,
+        "default": 3.0
+      },
+      {
+        "key": "d",
+        "label": "Range",
+        "unit": "m",
+        "min": 1.0,
+        "max": 1000.0,
+        "step": 1.0,
+        "default": 10.0
+      },
+      {
+        "key": "L0",
+        "label": "Loss at 1 m",
+        "unit": "dB",
+        "min": 20.0,
+        "max": 60.0,
+        "step": 1.0,
+        "default": 40.0
+      },
+      {
+        "key": "shadow",
+        "label": "Shadow offset",
+        "unit": "dB",
+        "min": -15.0,
+        "max": 15.0,
+        "step": 1.0,
+        "default": 0.0
+      }
+    ],
+    "formula": "L=L_0+10n\\log_{10}(d/d_0)+X_\\sigma",
+    "benchmark": {
+      "metric": "loss_dB",
+      "expected": 70.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

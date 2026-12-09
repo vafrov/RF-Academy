@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ch4-directivity",
+    "modelId": "directivity",
+    "lesson": "4.1",
+    "title": "Pattern integration",
+    "chart": "polar",
+    "controls": [
+      {
+        "key": "n",
+        "label": "Pattern exponent",
+        "unit": "1",
+        "min": 0.0,
+        "max": 20.0,
+        "step": 1.0,
+        "default": 2.0
+      }
+    ],
+    "formula": "D=4\\pi U/P_{rad}",
+    "benchmark": {
+      "metric": "D_peak",
+      "expected": 1.5,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch4-efficiency",
+    "modelId": "efficiency",
+    "lesson": "4.2",
+    "title": "Antenna power budget",
+    "chart": "bar",
+    "controls": [
+      {
+        "key": "s11",
+        "label": "S11",
+        "unit": "dB",
+        "min": -40.0,
+        "max": 0.0,
+        "step": 1.0,
+        "default": -10.0
+      },
+      {
+        "key": "eta",
+        "label": "Radiation efficiency",
+        "unit": "1",
+        "min": 0.0,
+        "max": 1.0,
+        "step": 0.01,
+        "default": 0.7
+      },
+      {
+        "key": "incident",
+        "label": "Incident power",
+        "unit": "W",
+        "min": 0.1,
+        "max": 2.0,
+        "step": 0.1,
+        "default": 1.0
+      },
+      {
+        "key": "D",
+        "label": "Directional directivity",
+        "unit": "1",
+        "min": 0.1,
+        "max": 10.0,
+        "step": 0.1,
+        "default": 2.0
+      }
+    ],
+    "formula": "\\eta_{tot}=(1-|\\Gamma|^2)\\eta_r",
+    "benchmark": {
+      "metric": "totalEfficiency",
+      "expected": 0.63,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch4-aperture",
+    "modelId": "aperture",
+    "lesson": "4.3",
+    "title": "Effective aperture",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "f",
+        "label": "Frequency",
+        "unit": "GHz",
+        "min": 0.5,
+        "max": 10.0,
+        "step": 0.1,
+        "default": 2.4
+      },
+      {
+        "key": "gain",
+        "label": "Gain",
+        "unit": "dBi",
+        "min": -5.0,
+        "max": 20.0,
+        "step": 0.5,
+        "default": 0.0
+      }
+    ],
+    "formula": "A_e=\\lambda^2G/(4\\pi)",
+    "benchmark": {
+      "metric": "Ae_cm2",
+      "expected": 12.417,
+      "absoluteTolerance": 0.01
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

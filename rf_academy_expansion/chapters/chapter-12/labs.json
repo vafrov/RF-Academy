@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ch12-chain",
+    "modelId": "chain",
+    "lesson": "12.1",
+    "title": "RF chain gain budget",
+    "chart": "bar",
+    "controls": [
+      {
+        "key": "pin",
+        "label": "Input power",
+        "unit": "dBm",
+        "min": -60.0,
+        "max": 0.0,
+        "step": 1.0,
+        "default": -20.0
+      },
+      {
+        "key": "gain",
+        "label": "Gain",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 30.0,
+        "step": 1.0,
+        "default": 15.0
+      },
+      {
+        "key": "loss",
+        "label": "Filter loss",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 10.0,
+        "step": 0.5,
+        "default": 2.0
+      }
+    ],
+    "formula": "P_{out}=P_{in}+G-L",
+    "benchmark": {
+      "metric": "output_dBm",
+      "expected": -7.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch12-mixer",
+    "modelId": "mixer",
+    "lesson": "12.2",
+    "title": "Mixer spectral products",
+    "chart": "stems",
+    "controls": [
+      {
+        "key": "rf",
+        "label": "RF frequency",
+        "unit": "MHz",
+        "min": 2000.0,
+        "max": 3000.0,
+        "step": 10.0,
+        "default": 2450.0
+      },
+      {
+        "key": "lo",
+        "label": "LO frequency",
+        "unit": "MHz",
+        "min": 2000.0,
+        "max": 3000.0,
+        "step": 10.0,
+        "default": 2400.0
+      }
+    ],
+    "formula": "f_{IF}=|f_{RF}-f_{LO}|",
+    "benchmark": {
+      "metric": "IF_MHz",
+      "expected": 50.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch12-ip3",
+    "modelId": "ip3",
+    "lesson": "12.3",
+    "title": "Two-tone IM3 extrapolation",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "pin",
+        "label": "Per-tone input",
+        "unit": "dBm",
+        "min": -60.0,
+        "max": -10.0,
+        "step": 1.0,
+        "default": -25.0
+      },
+      {
+        "key": "gain",
+        "label": "Small-signal gain",
+        "unit": "dB",
+        "min": 0.0,
+        "max": 25.0,
+        "step": 1.0,
+        "default": 15.0
+      },
+      {
+        "key": "oip3",
+        "label": "Output IP3",
+        "unit": "dBm",
+        "min": 10.0,
+        "max": 40.0,
+        "step": 1.0,
+        "default": 20.0
+      }
+    ],
+    "formula": "P_{IM3}=3P_{tone}-2OIP3",
+    "benchmark": {
+      "metric": "IM3_dBm",
+      "expected": -70.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

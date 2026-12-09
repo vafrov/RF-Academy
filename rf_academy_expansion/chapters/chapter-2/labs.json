@@ -1,0 +1,160 @@
+[
+  {
+    "id": "ch2-wave",
+    "modelId": "wave",
+    "lesson": "2.1",
+    "title": "Plane-wave snapshot",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "f",
+        "label": "Frequency",
+        "unit": "GHz",
+        "min": 0.5,
+        "max": 6.0,
+        "step": 0.1,
+        "default": 2.4
+      },
+      {
+        "key": "er",
+        "label": "Relative permittivity",
+        "unit": "1",
+        "min": 1.0,
+        "max": 10.0,
+        "step": 0.1,
+        "default": 4.0
+      },
+      {
+        "key": "phase",
+        "label": "Temporal phase",
+        "unit": "deg",
+        "min": 0.0,
+        "max": 360.0,
+        "step": 5.0,
+        "default": 0.0
+      }
+    ],
+    "formula": "\\lambda=c/(f\\sqrt{\\epsilon_r})",
+    "benchmark": {
+      "metric": "lambda_mm",
+      "expected": 62.4568,
+      "absoluteTolerance": 0.001
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch2-skin",
+    "modelId": "skin",
+    "lesson": "2.2",
+    "title": "Skin depth",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "f",
+        "label": "Frequency",
+        "unit": "GHz",
+        "min": 0.1,
+        "max": 10.0,
+        "step": 0.1,
+        "default": 2.4
+      },
+      {
+        "key": "sigma",
+        "label": "Conductivity",
+        "unit": "MS/m",
+        "min": 10.0,
+        "max": 60.0,
+        "step": 1.0,
+        "default": 58.0
+      }
+    ],
+    "formula": "\\delta=\\sqrt{2/(\\omega\\mu\\sigma)}",
+    "benchmark": {
+      "metric": "delta_um",
+      "expected": 1.349,
+      "absoluteTolerance": 0.01
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch2-boundary",
+    "modelId": "boundary",
+    "lesson": "2.3",
+    "title": "Dielectric boundary",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "er",
+        "label": "Relative permittivity",
+        "unit": "1",
+        "min": 1.0,
+        "max": 12.0,
+        "step": 0.1,
+        "default": 4.0
+      }
+    ],
+    "formula": "R=|\\Gamma_E|^2,\\ T=1-R",
+    "benchmark": {
+      "metric": "R",
+      "expected": 0.111111,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch2-polarization",
+    "modelId": "polarization",
+    "lesson": "2.4",
+    "title": "Polarization ellipse",
+    "chart": "xy",
+    "controls": [
+      {
+        "key": "A",
+        "label": "X amplitude",
+        "unit": "V/m",
+        "min": 0.1,
+        "max": 3.0,
+        "step": 0.1,
+        "default": 1.0
+      },
+      {
+        "key": "B",
+        "label": "Y amplitude",
+        "unit": "V/m",
+        "min": 0.0,
+        "max": 3.0,
+        "step": 0.1,
+        "default": 1.0
+      },
+      {
+        "key": "phase",
+        "label": "Relative phase",
+        "unit": "deg",
+        "min": -180.0,
+        "max": 180.0,
+        "step": 5.0,
+        "default": 90.0
+      },
+      {
+        "key": "rx",
+        "label": "Linear receive angle",
+        "unit": "deg",
+        "min": 0.0,
+        "max": 180.0,
+        "step": 5.0,
+        "default": 0.0
+      }
+    ],
+    "formula": "\\mathrm{PLF}=|\\hat{\\mathbf e}_r^\\dagger\\hat{\\mathbf e}_t|^2",
+    "benchmark": {
+      "metric": "PLF",
+      "expected": 0.5,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

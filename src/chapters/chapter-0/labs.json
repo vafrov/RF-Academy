@@ -1,0 +1,93 @@
+[
+  {
+    "id": "projection",
+    "lesson": "0.1.3",
+    "controls": "magnitude 1–6 V/m; angle 0–180°",
+    "model": "\\mathbf{A}\\cdot\\hat{\\mathbf{b}}=A\\cos\\theta;\\quad \\mathrm{PLF}=\\cos^2\\theta",
+    "visualization_and_limits": "vector and projection; magnitude changes the projection but not PLF, while angle changes both; real vectors and ideal linear polarization preview only, not a general antenna-efficiency model"
+  },
+  {
+    "id": "coordinates",
+    "lesson": "0.1.6",
+    "controls": "x,y,z each −15 to 15 m",
+    "model": "\\rho=\\sqrt{x^2+y^2};\\quad r=\\sqrt{x^2+y^2+z^2};\\quad \\theta=\\cos^{-1}(z/r);\\quad \\phi=\\operatorname{atan2}(y,x)",
+    "visualization_and_limits": "isometric projection of x, y, z and the coordinate projections; theta is from +z and phi from +x toward +y; phi is undefined on the z axis and both angles are undefined at the origin"
+  },
+  {
+    "id": "div-curl",
+    "lesson": "0.2.7–8",
+    "controls": "a,b −2 to 2",
+    "model": "\\mathbf{F}=(ax-by,ay+bx);\\quad \\nabla\\cdot\\mathbf{F}=2a;\\quad (\\nabla\\times\\mathbf{F})_z=2b",
+    "visualization_and_limits": "arrow field; dimensionless analytical model; a sets divergence and b sets z-directed curl independently"
+  },
+  {
+    "id": "phasor",
+    "lesson": "0.3.8",
+    "controls": "amplitude .5–3 V; phase −180–180°; elapsed cycles 0–1",
+    "model": "v(t)=A\\cos(2\\pi q+\\phi);\\quad \\tilde{V}=Ae^{j\\phi}",
+    "visualization_and_limits": "complex plane and waveform; amplitude scales the phasor, phase rotates it, and elapsed cycles change the instantaneous sample without changing the fixed phasor"
+  },
+  {
+    "id": "attenuation",
+    "lesson": "0.4.3",
+    "controls": "α 0–5 Np/m; z 0–1 m",
+    "model": "\\frac{|E(z)|}{|E(0)|}=e^{-\\alpha z};\\quad \\frac{P(z)}{P(0)}=e^{-2\\alpha z};\\quad L_{\\mathrm{dB}}=8.686\\alpha z",
+    "visualization_and_limits": "distance selects the metric point on the fixed attenuation curves but does not alter their shape; no spreading or reflections; alpha is in Np/m and z in m"
+  },
+  {
+    "id": "interference",
+    "lesson": "0.4.9",
+    "controls": "f .7–6 GHz; reverse ratio 0–1; phase −180–180°; time 0–1 ns",
+    "model": "\\lambda=c/f;\\quad E=\\cos(\\omega t-\\beta z)+r\\cos(\\omega t+\\beta z+\\phi);\\quad \\mathrm{SWR}=\\frac{1+r}{1-r}",
+    "visualization_and_limits": "plot forward, reverse, sum; frequency sets wavelength, reverse ratio sets SWR, and phase/time shift the wave pattern; infinite SWR at r=1; lossless 1D"
+  },
+  {
+    "id": "fourier",
+    "lesson": "0.4.10",
+    "controls": "odd harmonics 1–20",
+    "model": "x_N(t)=\\frac{4}{\\pi}\\sum_{n=0}^{N-1}\\frac{\\sin((2n+1)\\omega_0t)}{2n+1}",
+    "visualization_and_limits": "two periods; the term count changes approximation detail; Gibbs overshoot remains near discontinuities"
+  },
+  {
+    "id": "power",
+    "lesson": "0.5.4",
+    "controls": "−100–40 dBm",
+    "model": "P_{\\mathrm{W}}=10^{(P_{\\mathrm{dBm}}-30)/10};\\quad V_{\\mathrm{rms}}=\\sqrt{50P_{\\mathrm{W}}}",
+    "visualization_and_limits": "50 Ω resistive load; input power in dBm determines watts and RMS voltage"
+  },
+  {
+    "id": "complex-power",
+    "lesson": "0.6.6",
+    "controls": "R 0–100 Ω; X −60–60 Ω; I .05–.5 A RMS",
+    "model": "P=I_{\\mathrm{rms}}^2R;\\quad Q=I_{\\mathrm{rms}}^2X;\\quad |S|=\\sqrt{P^2+Q^2};\\quad \\mathrm{PF}=P/|S|",
+    "visualization_and_limits": "power triangle; R sets real power, X sets reactive power, and RMS current scales both; PF is undefined at zero apparent power"
+  },
+  {
+    "id": "resonance",
+    "lesson": "0.6.7",
+    "controls": "L 1–8 nH; C .5–5 pF; R 5–100 Ω; f .5–6 GHz",
+    "model": "f_0=\\frac{1}{2\\pi\\sqrt{LC}};\\quad X=2\\pi fL-\\frac{1}{2\\pi fC};\\quad |Z|=\\sqrt{R^2+X^2}",
+    "visualization_and_limits": "ideal series RLC; L and C set resonance and reactance, R changes impedance magnitude but not resonance frequency; plot impedance vs frequency"
+  },
+  {
+    "id": "gaussian",
+    "lesson": "0.7.3",
+    "controls": "µ −2–2; σ .5–2",
+    "model": "p(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{1}{2}\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}",
+    "visualization_and_limits": "plot PDF; mean shifts its center and standard deviation controls its width and variance"
+  },
+  {
+    "id": "thermal-noise",
+    "lesson": "0.7.7",
+    "controls": "T 50–600 K; B 1–100 MHz",
+    "model": "S_{n}=kT;\\quad P_{n}=kTB;\\quad P_{\\mathrm{dBm}}=10\\log_{10}(1000P_{\\mathrm{W}})",
+    "visualization_and_limits": "matched available noise in the classical regime; temperature sets PSD and both temperature and bandwidth set integrated noise power"
+  },
+  {
+    "id": "antenna-power",
+    "lesson": "0.8",
+    "controls": "R 1–100 Ω; X −100–100 Ω; incident 0–30 dBm; radiation efficiency 0–100%",
+    "model": "|\\Gamma|^2=\\frac{(R-50)^2+X^2}{(R+50)^2+X^2};\\quad P_{\\mathrm{refl}}=P_{\\mathrm{inc}}|\\Gamma|^2;\\quad P_{\\mathrm{rad}}=P_{\\mathrm{acc}}\\eta_{\\mathrm{rad}}",
+    "visualization_and_limits": "stacked power bar; R and X set mismatch, incident power scales power flows but not S11, and radiation efficiency partitions accepted power; single port, prescribed efficiency; perfect match gives −∞ dB S11"
+  }
+]

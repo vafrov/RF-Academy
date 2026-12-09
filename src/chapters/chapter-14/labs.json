@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ch14-convergence",
+    "modelId": "convergence",
+    "lesson": "14.2",
+    "title": "Synthetic mesh convergence",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "mesh",
+        "label": "Normalized mesh size",
+        "unit": "1",
+        "min": 0.1,
+        "max": 1.0,
+        "step": 0.05,
+        "default": 0.5
+      },
+      {
+        "key": "order",
+        "label": "Convergence order",
+        "unit": "1",
+        "min": 1.0,
+        "max": 3.0,
+        "step": 0.5,
+        "default": 2.0
+      },
+      {
+        "key": "error",
+        "label": "Error coefficient",
+        "unit": "1",
+        "min": 0.01,
+        "max": 0.2,
+        "step": 0.01,
+        "default": 0.1
+      }
+    ],
+    "formula": "Q(h)=Q_\\infty+ah^p",
+    "benchmark": {
+      "metric": "metric",
+      "expected": 0.725,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch14-sweep",
+    "modelId": "sweep",
+    "lesson": "14.3",
+    "title": "Length sensitivity",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "L",
+        "label": "Effective length",
+        "unit": "mm",
+        "min": 10.0,
+        "max": 80.0,
+        "step": 1.0,
+        "default": 30.0
+      },
+      {
+        "key": "er",
+        "label": "Effective permittivity",
+        "unit": "1",
+        "min": 1.0,
+        "max": 5.0,
+        "step": 0.1,
+        "default": 4.0
+      },
+      {
+        "key": "delta",
+        "label": "Finite difference step",
+        "unit": "mm",
+        "min": 0.1,
+        "max": 2.0,
+        "step": 0.1,
+        "default": 1.0
+      }
+    ],
+    "formula": "f_0\\approx c/(2L\\sqrt{\\epsilon_{eff}})",
+    "benchmark": {
+      "metric": "f_GHz",
+      "expected": 2.49827,
+      "absoluteTolerance": 0.0001
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]

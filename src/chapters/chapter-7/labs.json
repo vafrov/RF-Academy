@@ -1,0 +1,143 @@
+[
+  {
+    "id": "ch7-line",
+    "modelId": "line",
+    "lesson": "7.1",
+    "title": "Electrical length",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "L",
+        "label": "Inductance per m",
+        "unit": "nH/m",
+        "min": 150.0,
+        "max": 500.0,
+        "step": 10.0,
+        "default": 250.0
+      },
+      {
+        "key": "C",
+        "label": "Capacitance per m",
+        "unit": "pF/m",
+        "min": 80.0,
+        "max": 250.0,
+        "step": 10.0,
+        "default": 100.0
+      },
+      {
+        "key": "f",
+        "label": "Frequency",
+        "unit": "GHz",
+        "min": 0.5,
+        "max": 6.0,
+        "step": 0.1,
+        "default": 2.0
+      },
+      {
+        "key": "length",
+        "label": "Length",
+        "unit": "mm",
+        "min": 0.0,
+        "max": 100.0,
+        "step": 1.0,
+        "default": 20.0
+      }
+    ],
+    "formula": "Z_0=\\sqrt{L'/C'}",
+    "benchmark": {
+      "metric": "phase_deg",
+      "expected": 72.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch7-smith",
+    "modelId": "smith",
+    "lesson": "7.2",
+    "title": "Reflection plane rotation",
+    "chart": "complex",
+    "controls": [
+      {
+        "key": "R",
+        "label": "Resistance",
+        "unit": "Ω",
+        "min": 0.0,
+        "max": 150.0,
+        "step": 1.0,
+        "default": 25.0
+      },
+      {
+        "key": "X",
+        "label": "Reactance",
+        "unit": "Ω",
+        "min": -100.0,
+        "max": 100.0,
+        "step": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "length",
+        "label": "Line length",
+        "unit": "λ",
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.005,
+        "default": 0.0
+      }
+    ],
+    "formula": "\\Gamma_{in}=\\Gamma_L e^{-j2\\beta l}",
+    "benchmark": {
+      "metric": "VSWR",
+      "expected": 2.0,
+      "absoluteTolerance": 1e-05
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  },
+  {
+    "id": "ch7-transformer",
+    "modelId": "transformer",
+    "lesson": "7.3",
+    "title": "Quarter-wave transformer",
+    "chart": "line",
+    "controls": [
+      {
+        "key": "R",
+        "label": "Load",
+        "unit": "Ω",
+        "min": 10.0,
+        "max": 150.0,
+        "step": 1.0,
+        "default": 100.0
+      },
+      {
+        "key": "Zt",
+        "label": "Transformer impedance",
+        "unit": "Ω",
+        "min": 20.0,
+        "max": 100.0,
+        "step": 0.01,
+        "default": 70.71
+      },
+      {
+        "key": "ratio",
+        "label": "Frequency ratio",
+        "unit": "1",
+        "min": 0.5,
+        "max": 1.5,
+        "step": 0.01,
+        "default": 1.0
+      }
+    ],
+    "formula": "Z_t=\\sqrt{R_S R_L}",
+    "benchmark": {
+      "metric": "reflectionPower",
+      "expected": 0.0,
+      "absoluteTolerance": 1e-06
+    },
+    "implementation": "models/analytical.mjs",
+    "status": "review-draft"
+  }
+]
