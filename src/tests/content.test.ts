@@ -12,7 +12,8 @@ describe('course organization and rendered mathematics',()=>{
     const optional=lessons.filter(lesson=>lesson.supplementary);
     const required=requiredLessons(lessons);
     expect(optional.map(lesson=>lesson.id)).toEqual(['0.7']);
-    expect(required).toHaveLength(8);
+    expect(requiredLessons(chapters[0].lessons)).toHaveLength(8);
+    expect(required).toHaveLength(74);
     expect(completionCount(lessons,['0.0','0.7','0.8'])).toBe(2);
     expect(completionCount(lessons,['0.0','0.8'])).toBe(2);
   });

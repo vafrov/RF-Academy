@@ -10,7 +10,7 @@ $$
 $$
 
 ## Derivation, symbols and assumptions
-Zij ohms; S21 power ratio with other ports matched and real reference impedances. Reciprocal network Z12=Z21. Isolation convention commonly −20 log10 |S21|.
+The impedance parameters $Z_{ij}$ are in ohms. With real power-wave reference impedances and the other ports matched, $S_{21}$ is a complex transmission coefficient and $|S_{21}|^2$ is the coupled power fraction. For a reciprocal network, $Z_{12}=Z_{21}$. Isolation is commonly reported as $-20\log_{10}|S_{21}|$ in dB.
 
 ## Worked example
 

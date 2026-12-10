@@ -6,7 +6,9 @@
 - `src/App.tsx` owns course navigation, lesson completion, dashboard, and Markdown rendering.
 - `src/chapters/index.ts` registers chapters. Chapter lesson content and assessment/reference material live under `src/chapters/chapter-*/`; `labs.json` declares the lab catalogue and model assumptions.
 - `src/labs/Lab.tsx` owns reusable lab controls and visualizations. Keep analytical calculations in `src/physics/` so they can be independently tested.
-- `src/physics/models.ts` contains shared engineering calculations. `src/tests/` contains Vitest tests.
+- `src/physics/models.ts` contains shared engineering calculations. `src/physics/expansionModels.ts` contains the pure expansion kernels. Validate declared numeric inputs with `evaluateLab` before dispatch. Return named metrics, numeric chart series, and a learner-facing model note. Use `null` for logarithmic zero, infinity or undefined outputs and label each case in the readout.
+- `src/tests/` contains Vitest tests for benchmarks, input bounds and interior cases, model invariants, parameter dependencies, course navigation, progress compatibility and KaTeX. `rf_academy_expansion/models/validate.mjs` is the original standalone package validator.
+- Review source attributions with the chapter references and `rf_academy_expansion/SOURCE_REVIEW.md`. Keep source PDFs outside the distributed course.
 - Keep chapter registration and supplementary/required learning distinctions explicit so future chapters can be added without changing existing lesson identifiers or learner progress.
 - `src-backup/` is archival; do not treat it as the running application.
 

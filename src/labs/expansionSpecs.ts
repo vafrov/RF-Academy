@@ -1,4 +1,4 @@
-import type {models} from '../physics/expansionModels';
+import type { models } from '../physics/expansionModels';
 
 export type ModelId = keyof typeof models;
 
@@ -17,20 +17,35 @@ export type ExpansionSpec = {
   modelId: ModelId;
   lesson: string;
   title: string;
-  chart: 'line' | 'dual-line' | 'polar' | 'xy' | 'complex' | 'heatmap' | 'geometry' | 'bar' | 'stems';
+  chart:
+    | 'line'
+    | 'dual-line'
+    | 'polar'
+    | 'xy'
+    | 'complex'
+    | 'heatmap'
+    | 'geometry'
+    | 'bar'
+    | 'stems';
   controls: Control[];
   formula: string;
-  benchmark: {metric: string; expected: number; absoluteTolerance: number};
+  benchmark: { metric: string; expected: number; absoluteTolerance: number };
 };
 
-const files = import.meta.glob<ExpansionSpec[]>('../chapters/chapter-*/labs.json', {
-  eager: true, import: 'default',
-});
+const files = import.meta.glob<ExpansionSpec[]>(
+  '../chapters/chapter-*/labs.json',
+  {
+    eager: true,
+    import: 'default',
+  },
+);
 
 export const expansionLabs = Object.entries(files)
   .filter(([path]) => !path.includes('/chapter-0/'))
   .flatMap(([, specs]) => specs);
 
 export function defaultsFor(spec: ExpansionSpec): Record<string, number> {
-  return Object.fromEntries(spec.controls.map(control => [control.key, control.default]));
+  return Object.fromEntries(
+    spec.controls.map((control) => [control.key, control.default]),
+  );
 }

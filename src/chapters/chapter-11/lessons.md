@@ -48,7 +48,7 @@ a is reflected-to-direct amplitude, phi includes path and reflection phase. Fres
 ## Worked example
 
 $$
-a=0.5,\ \phi=180^\circ:\quad P_{\rm rel}=0.25=-6.02\ \mathrm{dB}
+a=0.5,\ \phi=180^\circ:\quad P_{\rm rel}=0.25,\qquad 10\log_{10}P_{\rm rel}\approx-6.02\ \mathrm{dB}
 $$
 
 ## Engineering application
